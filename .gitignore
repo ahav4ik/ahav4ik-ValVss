@@ -1,0 +1,9 @@
+build/
+test-output/
+BepInEx/
+bin/
+obj/
+*.user
+*.suo
+*.log
+*.cfg
