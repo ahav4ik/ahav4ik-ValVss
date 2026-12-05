@@ -1,0 +1,31 @@
+VAL & VSS — release 0.2.2
+Author: ahav4ik
+SPT build target: 4.1.6
+Plugin metadata name: ahav4ik-ValVss
+Plugin GUID: local.valvss.thermalcontrol
+
+DLL SHA256:
+1678573EBE02DAEE28D9815A1049EEFDD9EA95CA464E7FE6D127AED031459AF5
+
+Build result: SUCCESS
+Automated verification: PASS, 353 assertions.
+Coverage: real SPT 4.1.6 assembly methods, independent AS VAL/VSS controls,
+no-heat and no-malfunction behavior, continued firing-wear calculation,
+local-player scope, configuration persistence, English/Russian/English
+localization, stock ConfigurationManager and BetterBepInEx 1.0.3 settings model.
+
+Harness limitations: no live Unity window or live firing test in this run.
+The test-only assembly copy restores sealed delegate metadata for desktop CLR
+and replaces native frame-dependent attachment enumeration with a fixture list.
+Core heat/malfunction method bodies are unchanged in that test copy.
+The copied game assembly, test executables and test configuration are excluded
+from both distribution archives.
+
+Source provenance: release 0.2.1 matched the installed DLL and was reproduced
+byte for byte before packaging changes. Release 0.2.2 changes only the original
+BepInPlugin metadata name and Version constant in production C# source.
+Source build instructions now require an explicit SPT path; personal paths
+are excluded. Gameplay implementation and localized settings remain unchanged.
+
+Neither SPT profiles nor the installed game/mod files were modified in this run.
+VirusTotal scanning and public uploading were not performed in this run.

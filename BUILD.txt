@@ -1,0 +1,60 @@
+VAL & VSS 0.2.2 — source and build instructions
+Author: ahav4ik
+License: MIT (see LICENSE.txt)
+
+REQUIREMENTS
+- Windows, 64-bit PowerShell 7 (pwsh).
+- A legally installed SPT 4.1.6, including its BepInEx files.
+- Microsoft.CodeAnalysis.dll and Microsoft.CodeAnalysis.CSharp.dll beside pwsh.
+  These are the Roslyn assemblies used by PowerShell's Add-Type compiler.
+The script validates the game references; no game DLLs are distributed here.
+No .NET SDK, package restore or network access is used by the build script.
+
+BUILD
+From the extracted source directory:
+
+pwsh -NoProfile -File .\Source\build.ps1 -SptPath "D:\Games\SPT"
+
+Replace D:\Games\SPT with your own SPT 4.1.6 folder. There is no hardcoded
+personal path. The output is:
+BepInEx\plugins\ValVssThermalControl\ValVssThermalControl.dll
+
+To choose an output directory:
+pwsh -NoProfile -File .\Source\build.ps1 -SptPath "D:\Games\SPT" -OutputDirectory ".\build"
+
+The build writes only to its output directory. It does not install the mod.
+Compilation is deterministic. Files are compiled in a fixed order using the
+same game/BepInEx references. Different compiler/reference versions can change
+the binary hash even when the source is identical.
+CS1701 warnings concern the bundled BepInEx/Harmony mscorlib 2.0 references
+being resolved against the game's mscorlib 4.0; the tested build succeeds.
+
+OPTIONAL TESTS
+The full test suite also needs .NET Framework 4.8, SPT's ConfigurationManager
+and BetterBepInEx 1.0.3 installed in the SPT used for tests.
+
+pwsh -NoProfile -File .\Source\build.ps1 -SptPath "D:\Games\SPT" -TestDirectory ".\test-output"
+
+The harness creates a test-only game assembly copy under test-output/fixtures,
+restores sealed delegate flags for desktop CLR, and supplies a fixture attachment
+list instead of calling Unity's native frame counter. The core heat and
+malfunction methods are retained. The installed game is not modified.
+
+Do not publish test-output: it contains a copied game assembly and generated
+test executables/configuration files. Those files are not part of this archive.
+Actual Unity rendering and live firing are not covered by the automated tests.
+
+SOURCE FILES
+Source/Plugin.cs: entry point, configuration, EN/RU interface and menu refresh.
+Source/WeaponPatches.cs: local-player-only heat and malfunction interception.
+Source/ThermalPolicy.cs: exact AS VAL / VSS template selection.
+Source/Tests/Program.cs: automated verification.
+
+PUBLICATION METADATA
+BepInPlugin name: ahav4ik-ValVss
+Version: 0.2.2
+GUID: local.valvss.thermalcontrol
+SPT target: 4.1.6
+The GUID is retained so existing configuration files continue to load.
+
+The implementation is original; Make Val/VSS Great Again code is not included.
